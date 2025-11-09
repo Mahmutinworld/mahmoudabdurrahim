@@ -1,0 +1,403 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: cursive;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: linear-gradient(45deg, rgb(15 0 69), rgb(1 4 14));
+  scroll-behavior: smooth;
+  color: #222;
+  overflow-x: hidden;
+}
+
+/* ---------- HEADER ---------- */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: #040454;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  z-index: 1000;
+  flex-wrap: wrap;
+
+  /* Giriş animasyonu */
+  transform: translateY(-100%);
+  opacity: 0;
+  animation: headerDrop 1.2s ease forwards;
+}
+
+@keyframes headerDrop {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.logo a {
+  text-decoration: none;
+  color: white;
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+nav ul li a:hover {
+  text-shadow: 0 0 30px deepskyblue;
+  color: skyblue;
+}
+
+/* ---------- HOME SECTION ---------- */
+.home {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 200px; /* daire ile yazılar arasını açtık */
+  padding-top: 100px;
+  flex-wrap: wrap;
+  text-align: center;
+  overflow: hidden;
+}
+
+.circle {
+  transition: 1.2s;
+  box-shadow: 0 0 70px #376eff;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #cef2dc, #01017c, #00ffdd, #00ff05);
+  background-size: 200% 200%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  animation:
+    circleIn 1.5s ease-out forwards,
+    gradientMove 5s ease-in-out infinite alternate,
+    float 1.4s ease-in-out infinite alternate;
+  animation-delay: 0s, 1.5s, 1.5s;
+  opacity: 0;
+  transform-style: preserve-3d;
+}
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 70%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+
+/* Fotoğraf daireyle orantılı büyütüldü */
+.circle img {
+  width: 92%;
+  height: 92%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid white;
+}
+
+/* Daire sol üstten geliyor, Z ekseninde dönüyor */
+@keyframes circleIn {
+  0% {
+    transform: translate(-200px, -200px) rotateZ(0deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(0, 0) rotateX(360deg);
+    opacity: 1;
+  }
+}
+
+/* Yukarı aşağı hareket */
+@keyframes float {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-23px); }
+}
+
+/* Yazılar sağ üstten geliş */
+.intro {
+  opacity: 0;
+  transform: translate(200px, -200px);
+  animation: introIn 1.5s ease-out forwards;
+  animation-delay: 0.3s;
+}
+
+@keyframes introIn {
+  0% {
+    transform: translate(200px, -200px);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+}
+
+/* Yazı boyutları aynı, spacing iyi */
+.intro h1 {
+  text-shadow: 0 0 30px  #01adff;
+  background: linear-gradient(90deg, #0fffad, #01adff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 2.7em;
+}
+
+
+.intro h2 {
+  text-shadow: 0 0 30px  #01adff;
+  background: linear-gradient(90deg, #14ffaf, #01adff);
+  margin: 10px 0;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.intro p {
+  text-shadow: 0 0 7px #01adff;
+  background: linear-gradient(90deg, #14ffaf, #01ffbb);
+  font-size: 1.1em;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 25px;
+}
+
+/* ---------- HIRE ME BUTTON ---------- */
+.hire-btn {
+  display: inline-block;
+  text-decoration: none;
+  background: linear-gradient(45deg, deepskyblue, blue);
+  color: white;
+  padding: 12px 35px;
+  border-radius: 30px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 0px 30px #2436ff;
+}
+
+.hire-btn:hover {
+  transition: 1s ease;
+  transform: scale(1.05);
+  background: linear-gradient(45deg, deepskyblue, navy);
+  box-shadow: 0 0px 30px #1e53ff;;
+}
+
+/* ---------- ABOUT / SKILLS / CONTACT ---------- */
+.about, .skills, .contact {
+  min-height: 100vh;
+  padding: 100px 10%;
+}
+
+.about h1, .skills h1, .contact h1 {
+  text-shadow: 0 0 30px #0146ff;
+  color: rgb(255, 255, 255);
+  margin-bottom: 20px;
+  font-size: 56px;
+}
+
+.about p{
+  text-shadow: 0 0 30px #347aff;
+  color: rgb(255, 255, 255);
+  font-size: 30px;
+}
+/* ---------- SKILLS ---------- */
+.skills-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.skill {
+  box-shadow: 0 0 40px #3806f7; 
+  background: linear-gradient(to bottom right, #4affde 0%, #5b9dff 40%, #d06bff 60%, #ff34d2 100%);
+  color: white;
+  padding: 15px 25px;
+  border-radius: 10px;
+  font-weight: bold;
+  background-size: 200% 200%;
+  animation: movingGardient 5s  infinite alternate;
+  transition: 1.2s linear(0 0%, 0.22 2.1%, 0.86 6.5%, 1.11 8.6%, 1.3 10.7%, 1.35 11.8%, 1.37 12.9%, 1.37 13.7%, 1.36 14.5%, 1.32 16.2%, 1.03 21.8%, 0.94 24%, 0.89 25.9%, 0.88 26.85%, 0.87 27.8%, 0.87 29.25%, 0.88 30.7%, 0.91 32.4%, 0.98 36.4%, 1.01 38.3%, 1.04 40.5%, 1.05 42.7%, 1.05 44.1%, 1.04 45.7%, 1 53.3%, 0.99 55.4%, 0.98 57.5%, 0.99 60.7%, 1 68.1%, 1.01 72.2%, 1 86.7%, 1 100%);
+}
+
+.skill:hover{
+  transform: scale(1.09);
+}
+
+
+@keyframes movingGardient{
+  from { background-position 0 0; }
+  to { background-position: 100% 100%;}
+}
+
+/* ---------- CONTACT ---------- */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 400px;
+  margin-top: 5%;
+}
+
+input, textarea {
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #aaa;
+  font-size: 1em;
+}
+
+button {
+  padding: 10px;
+  border: none;
+  background: navy;
+  color: white;
+  cursor: pointer;
+  font-size: 1em;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0px 30px #0641c6;
+  background: #4452dd;
+}
+
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 992px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px 20px;
+  }
+
+  nav ul {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .home {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .circle {
+    width: 300px;
+    height: 300px;
+  }
+
+  .intro h1 {
+    font-size: 2em;
+  }
+
+  .intro h2 {
+    font-size: 1.3em;
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 10px 15px;
+  }
+
+  .logo a {
+    font-size: 1.2em;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .home {
+    flex-direction: column;
+    padding-top: 120px;
+  }
+
+  .circle {
+    width: 250px;
+    height: 250px;
+  }
+
+  .intro h1 {
+    font-size: 1.8em;
+  }
+
+  .intro h2 {
+    font-size: 1.1em;
+  }
+
+  .intro p {
+    font-size: 1em;
+  }
+
+  .skills-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  form {
+    width: 100%;
+  }
+}
+
+footer{
+    display: flex;
+    background: rgb(2, 2, 28);
+    width: 100%;
+    height: 100px;
+    align-items: center;
+    justify-content: center;
+}
+
+footer p{
+    color: rgb(255, 255, 255);
+    font-size: 20px;
+    color: white;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-info{
+  color: rgb(255, 255, 255);
+  font-size: 30px;
+}
+
+.phone{
+    text-shadow: 0 0 40px #ffffff;
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+}
+
+.mail{
+    text-shadow: 0 0 40px #ffffff;
+    text-decoration: none;
+    color: rgb(255, 255, 255);
+    top: 12px;
+}
