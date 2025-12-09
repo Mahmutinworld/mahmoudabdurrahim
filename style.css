@@ -13,7 +13,7 @@ body {
   overflow-x: hidden;
 }
 
-/* ---------- HEADER ---------- */
+
 header {
   position: fixed;
   top: 0;
@@ -27,7 +27,7 @@ header {
   z-index: 1000;
   flex-wrap: wrap;
 
-  /* Giriş animasyonu */
+
   transform: translateY(-100%);
   opacity: 0;
   animation: headerDrop 1.2s ease forwards;
@@ -69,13 +69,13 @@ nav ul li a:hover {
   color: skyblue;
 }
 
-/* ---------- HOME SECTION ---------- */
+
 .home {
   height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 200px; /* daire ile yazılar arasını açtık */
+  gap: 200px;
   padding-top: 100px;
   flex-wrap: wrap;
   text-align: center;
@@ -113,7 +113,7 @@ nav ul li a:hover {
 }
 
 
-/* Fotoğraf daireyle orantılı büyütüldü */
+
 .circle img {
   width: 92%;
   height: 92%;
@@ -122,7 +122,7 @@ nav ul li a:hover {
   border: 4px solid white;
 }
 
-/* Daire sol üstten geliyor, Z ekseninde dönüyor */
+
 @keyframes circleIn {
   0% {
     transform: translate(-200px, -200px) rotateZ(0deg);
@@ -134,13 +134,13 @@ nav ul li a:hover {
   }
 }
 
-/* Yukarı aşağı hareket */
+
 @keyframes float {
   0% { transform: translateY(0); }
   100% { transform: translateY(-23px); }
 }
 
-/* Yazılar sağ üstten geliş */
+
 .intro {
   opacity: 0;
   transform: translate(200px, -200px);
@@ -159,7 +159,7 @@ nav ul li a:hover {
   }
 }
 
-/* Yazı boyutları aynı, spacing iyi */
+
 .intro h1 {
   text-shadow: 0 0 30px  #01adff;
   background: linear-gradient(90deg, #0fffad, #01adff);
@@ -186,7 +186,7 @@ nav ul li a:hover {
   margin-bottom: 25px;
 }
 
-/* ---------- HIRE ME BUTTON ---------- */
+
 .hire-btn {
   display: inline-block;
   text-decoration: none;
@@ -206,7 +206,7 @@ nav ul li a:hover {
   box-shadow: 0 0px 30px #1e53ff;;
 }
 
-/* ---------- ABOUT / SKILLS / CONTACT ---------- */
+
 .about, .skills, .contact {
   min-height: 100vh;
   padding: 100px 10%;
@@ -224,7 +224,7 @@ nav ul li a:hover {
   color: rgb(255, 255, 255);
   font-size: 30px;
 }
-/* ---------- SKILLS ---------- */
+
 .skills-container {
   display: flex;
   gap: 20px;
@@ -253,7 +253,7 @@ nav ul li a:hover {
   to { background-position: 100% 100%;}
 }
 
-/* ---------- CONTACT ---------- */
+
 form {
   display: flex;
   flex-direction: column;
@@ -287,7 +287,6 @@ button:hover {
 }
 
 
-/* ---------- RESPONSIVE ---------- */
 @media (max-width: 992px) {
   header {
     flex-direction: column;
@@ -400,5 +399,4 @@ footer p{
     text-decoration: none;
     color: rgb(255, 255, 255);
     top: 12px;
-
 }
