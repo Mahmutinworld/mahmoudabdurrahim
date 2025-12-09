@@ -2,7 +2,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: cursive;
+  font-family: verdana;
   scroll-behavior: smooth;
 }
 
@@ -400,4 +400,5 @@ footer p{
     text-decoration: none;
     color: rgb(255, 255, 255);
     top: 12px;
+
 }
